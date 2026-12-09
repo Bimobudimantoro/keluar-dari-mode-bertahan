@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Keluar dari Mode Bertahan — Kalkulator Gaji</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef4f1; --surface:#ffffff; --surface2:#e6efe9; --ink:#13211c; --muted:#5b6f66;
+  --line:#d3e0d8; --brand:#0b6b4f; --brand-ink:#ffffff; --brand-soft:#d9efe3;
+  --teal:#0e7c86; --amber:#b45309; --amber-soft:#fef3c7; --danger:#b91c1c; --danger-soft:#fee2e2; --danger-line:#fca5a5;
+  --ok:#15803d; --ok-soft:#dcfce7;
+  --radius:18px; --shadow:0 6px 24px rgba(11,60,44,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c1512; --surface:#15211c; --surface2:#1c2d26; --ink:#e8f2ec; --muted:#9db4a8;
+    --line:#2a3f35; --brand:#2fbf8f; --brand-ink:#06231a; --brand-soft:#173d2e;
+    --teal:#38b6c2; --amber:#fbbf24; --amber-soft:#3a2f10; --danger:#f87171; --danger-soft:#3d1717; --danger-line:#7f1d1d;
+    --ok:#4ade80; --ok-soft:#14301d; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+input[type="checkbox"]{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+
+/* Hero */
+.hero{padding:28px 0 8px}
+.hero .badge{display:inline-block;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.hero h1{font-size:32px;line-height:1.15;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--muted);font-size:16px;max-width:56ch}
+.hero .points{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero .points span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+
+/* Sticky nav */
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px}
+nav.tabs .row{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:2px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a:active{background:var(--brand-soft)}
+
+/* Cards */
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-top:18px;scroll-margin-top:76px}
+.card h2{font-size:21px;margin:0 0 4px;font-weight:800;letter-spacing:-.01em;display:flex;gap:10px;align-items:flex-start}
+.card h2 .num{background:var(--brand);color:var(--brand-ink);width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;margin-top:1px}
+.card .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+label.flabel{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+input[type="text"],input[type="number"]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;background:var(--surface);color:var(--ink)}
+input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:44px}
+.chip:active{background:var(--brand-soft)}
+
+/* Split bar */
+.splitbar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:18px 0 6px;background:var(--surface2)}
+.splitbar div{transition:width .35s ease}
+.splitbar .b70{background:#0b6b4f}.splitbar .b20{background:#0e7c86}.splitbar .b10{background:#d97706}
+@media (prefers-color-scheme: dark){.splitbar .b70{background:#2fbf8f}.splitbar .b20{background:#38b6c2}.splitbar .b10{background:#f59e0b}}
+.split-list{display:grid;gap:10px;margin-top:12px}
+.split-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:14px}
+.dot{width:14px;height:14px;border-radius:5px;margin-top:5px;flex:none}
+.split-item .t{font-weight:800;font-size:15px}
+.split-item .d{font-size:13px;color:var(--muted)}
+.split-item .amt{margin-left:auto;text-align:right;font-weight:800;font-size:17px;white-space:nowrap}
+.split-item .amt small{display:block;font-weight:600;color:var(--muted);font-size:12px}
+.empty-note{background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:14px}
+
+/* Progress */
+.meter{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.meter>div{height:100%;background:var(--ok);border-radius:999px;transition:width .3s ease,background .3s ease;width:0%}
+.meter>div.warn{background:#d97706}.meter>div.over{background:var(--danger)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:var(--surface2);border-radius:14px;padding:12px 14px}
+.stat .k{font-size:13px;color:var(--muted);font-weight:600}
+.stat .v{font-size:19px;font-weight:800;margin-top:2px}
+.alert{border-radius:14px;padding:14px 16px;font-weight:700;font-size:15px;margin-top:14px;display:none}
+.alert.show{display:block}
+.alert.danger{background:var(--danger-soft);color:var(--danger);border:1.5px solid var(--danger-line)}
+.alert.ok{background:var(--ok-soft);color:var(--ok);border:1.5px solid var(--ok)}
+
+/* Dynamic rows */
+.rows{display:grid;gap:10px;margin-top:6px}
+.rowline{display:flex;gap:8px;align-items:center}
+.rowline .nm{flex:1.2}.rowline .vl{flex:1}
+.iconbtn{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--danger);font-size:19px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.addbtn{margin-top:12px;width:100%;border:1.5px dashed var(--brand);background:var(--brand-soft);color:var(--brand);font:inherit;font-weight:800;border-radius:12px;padding:12px;cursor:pointer;min-height:48px}
+.totalbox{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:14px 16px;margin-top:16px}
+.totalbox .k{font-size:14px;font-weight:600;opacity:.9}
+.totalbox .v{font-size:21px;font-weight:800;text-align:right}
+select{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--surface);color:var(--ink);font-weight:600}
+
+/* Wait list */
+.wait-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:14px}
+.wait-item.done{opacity:.62}
+.wait-item.done .wname{text-decoration:line-through}
+.wname{font-weight:800;font-size:15px}
+.wmeta{font-size:13px;color:var(--muted)}
+.countdown{display:inline-block;margin-top:6px;font-weight:800;font-size:13px;background:var(--amber-soft);color:var(--amber);padding:4px 10px;border-radius:999px}
+.countdown.ready{background:var(--ok-soft);color:var(--ok)}
+.wait-item label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;flex:1;padding:2px 0}
+.wait-item .del{margin-left:auto}
+
+/* Quiz */
+.q{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.q p{margin:0 0 10px;font-weight:700;font-size:15px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:800;padding:11px;cursor:pointer;min-height:48px}
+.seg button.sel-y{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.seg button.sel-n{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.verdict{border-radius:14px;padding:16px;margin-top:16px;font-size:15px;display:none}
+.verdict.show{display:block}
+.verdict h3{margin:0 0 4px;font-size:18px}
+.verdict p{margin:0}
+.verdict.good{background:var(--ok-soft);color:var(--ok)}
+.verdict.mid{background:var(--amber-soft);color:var(--amber)}
+.verdict.bad{background:var(--danger-soft);color:var(--danger)}
+.ghostbtn{margin-top:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;border-radius:12px;padding:11px 16px;cursor:pointer;min-height:48px}
+
+.summary{background:var(--ink);color:var(--bg);border-radius:var(--radius);padding:18px;margin-top:18px}
+@media (prefers-color-scheme: dark){.summary{background:#e8f2ec;color:#13211c}}
+.summary h2{font-size:17px;margin:0 0 10px}
+.summary .line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(128,128,128,.3);font-size:15px}
+.summary .line b{white-space:nowrap}
+footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center;padding:0 8px}
+footer b{color:var(--ink)}
+@media (min-width:640px){.hero h1{font-size:40px}.statgrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">Seri Keuangan · Keluar dari Mode Bertahan</span>
+    <h1>Gaji kecil pun bisa <em>punya rencana.</em></h1>
+    <p>Lima alat sederhana dalam satu halaman: bagi gaji 70/20/10, cek cicilan, siapkan dana tahunan, tahan keinginan 48 jam, dan tes butuh vs pengin sebelum membeli. Langsung pakai di HP — tanpa login, tanpa password.</p>
+    <div class="points">
+      <span>✓ Tanpa daftar</span><span>✓ Bahasa sederhana</span><span>✓ Hitungan otomatis</span><span>✓ Gratis</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Menu alat">
+    <div class="row">
+      <a href="#bagi">1 · Bagi Gaji</a>
+      <a href="#cicilan">2 · Cek Cicilan</a>
+      <a href="#dana">3 · Dana Tahunan</a>
+      <a href="#tahan">4 · Tahan 48 Jam</a>
+      <a href="#tes">5 · Tes Beli</a>
+    </div>
+  </nav>
+
+  <!-- 1. BAGI GAJI -->
+  <section class="card" id="bagi">
+    <h2><span class="num">1</span> Bagi Gaji 70 / 20 / 10</h2>
+    <p class="sub">Aturan untuk gaji kecil: 70% untuk hidup, 20% untuk tabungan &amp; dana darurat, 10% untuk senang-senang. Bukan 50/30/20 — itu untuk gaji besar.</p>
+    <label class="flabel" for="gajiInput">Gaji bulanan kamu (Rp)</label>
+    <input type="text" inputmode="numeric" id="gajiInput" placeholder="Contoh: 3.000.000" autocomplete="off">
+    <div class="chips" aria-label="Pilihan cepat gaji">
+      <button class="chip" type="button" data-gaji="2000000">Rp2 juta</button>
+      <button class="chip" type="button" data-gaji="3000000">Rp3 juta</button>
+      <button class="chip" type="button" data-gaji="4000000">Rp4 juta</button>
+      <button class="chip" type="button" data-gaji="5000000">Rp5 juta</button>
+    </div>
+
+    <div id="splitResult">
+      <div class="splitbar" aria-hidden="true"><div class="b70" style="width:70%"></div><div class="b20" style="width:20%"></div><div class="b10" style="width:10%"></div></div>
+      <div class="split-list">
+        <div class="split-item"><span class="dot" style="background:#0b6b4f"></span>
+          <div><div class="t">Kebutuhan hidup — 70%</div><div class="d">Makan, kos/kontrakan, transport, pulsa, listrik, kebutuhan anak.</div></div>
+          <div class="amt"><span id="amt70">Rp0</span><small id="perHari">Rp0 / hari</small></div></div>
+        <div class="split-item"><span class="dot" style="background:#0e7c86"></span>
+          <div><div class="t">Tabungan &amp; dana darurat — 20%</div><div class="d">Pindahkan di hari gajian, sebelum uangnya “menguap”.</div></div>
+          <div class="amt"><span id="amt20">Rp0</span><small>per bulan</small></div></div>
+        <div class="split-item"><span class="dot" style="background:#d97706"></span>
+          <div><div class="t">Senang-senang — 10%</div><div class="d">Jajan, hiburan, traktiran. Habis ya berhenti — tanpa rasa bersalah.</div></div>
+          <div class="amt"><span id="amt10">Rp0</span><small>per bulan</small></div></div>
+      </div>
+      <p class="hint">Dalam setahun, porsi 20% saja menjadi <b id="amt20Year">Rp0</b> — awal dana daruratmu.</p>
+    </div>
+    <div class="empty-note" id="gajiEmpty">Isi gaji dulu di atas, semua alat di halaman ini akan memakai angka itu.</div>
+  </section>
+
+  <!-- 2. CICILAN -->
+  <section class="card" id="cicilan">
+    <h2><span class="num">2</span> Cek Cicilan &amp; Paylater</h2>
+    <p class="sub">Batas aman: total semua cicilan maksimal <b>sepertiga gaji</b>. Lewat dari itu, gaji habis sebelum tengah bulan.</p>
+    <div class="statgrid">
+      <div class="stat"><div class="k">Batas aman (⅓ gaji)</div><div class="v" id="cicilLimit">Rp0</div></div>
+      <div class="stat"><div class="k">Total cicilan kamu</div><div class="v" id="cicilTotal">Rp0</div></div>
+      <div class="stat"><div class="k">Porsi dari gaji</div><div class="v" id="cicilPct">0%</div></div>
+      <div class="stat"><div class="k">Sisa ruang cicilan</div><div class="v" id="cicilSisa">Rp0</div></div>
+    </div>
+    <div class="meter" aria-hidden="true"><div id="cicilBar"></div></div>
+    <p class="hint" id="cicilBarLabel">Bar menunjukkan pemakaian batas amanmu.</p>
+    <div class="alert danger" id="cicilWarn">⚠ <b>Bahaya:</b> total cicilanmu sudah lewat sepertiga gaji. Tahan dulu cicilan baru — lunasi yang bunganya paling besar atau yang paling kecil dulu sampai di bawah batas.</div>
+    <div class="alert ok" id="cicilOk">✓ Masih aman. Total cicilanmu di bawah sepertiga gaji — pertahankan, dan jangan tergoda paylater baru hanya karena “cicilan 0%”.</div>
+
+    <label class="flabel">Daftar cicilan per bulan</label>
+    <div class="rows" id="cicilRows"></div>
+    <button class="addbtn" type="button" id="addCicil">+ Tambah cicilan</button>
+    <p class="hint">Contoh: motor, HP, paylater belanja, kartu kredit, pinjol. Tulis semuanya — yang tidak ditulis tetap memotong gaji.</p>
+  </section>
+
+  <!-- 3. DANA TAHUNAN -->
+  <section class="card" id="dana">
+    <h2><span class="num">3</span> Dana Tahunan (Sinking Fund)</h2>
+    <p class="sub">Pengeluaran tahunan terasa “mendadak” padahal datangnya pasti. Cicil pelan-pelan tiap bulan supaya tidak jadi utang.</p>
+    <div class="rows" id="danaRows"></div>
+    <button class="addbtn" type="button" id="addDana">+ Tambah kebutuhan tahunan</button>
+    <label class="flabel" for="danaBulan">Mau dikumpulkan dalam berapa bulan?</label>
+    <select id="danaBulan">
+      <option value="6">6 bulan</option>
+      <option value="10">10 bulan</option>
+      <option value="12" selected>12 bulan (setahun)</option>
+    </select>
+    <div class="totalbox"><div><div class="k">Total kebutuhan setahun</div><div class="k" id="danaPerItemNote">Rincian per pos tertera di tiap baris</div></div><div class="v" id="danaTotal">Rp0</div></div>
+    <div class="totalbox" style="margin-top:10px"><div class="k">Yang harus disisihkan</div><div class="v"><span id="danaPerBulan">Rp0</span> / bulan</div></div>
+    <p class="hint">Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.</p>
+  </section>
+
+  <!-- 4. TAHAN 48 JAM -->
+  <section class="card" id="tahan">
+    <h2><span class="num">4</span> Aturan Tahan 48 Jam</h2>
+    <p class="sub">Lihat barang yang kamu pengin? Jangan langsung beli. Masukkan ke daftar tunggu, tunggu 48 jam. Kalau setelah 48 jam masih butuh dan uangnya ada — baru putuskan.</p>
+    <label class="flabel" for="waitName">Nama barang</label>
+    <input type="text" id="waitName" placeholder="Contoh: Sepatu lari" autocomplete="off">
+    <label class="flabel" for="waitPrice">Harga (Rp)</label>
+    <input type="text" inputmode="numeric" id="waitPrice" placeholder="Contoh: 450.000" autocomplete="off">
+    <button class="addbtn" type="button" id="addWait">+ Masukkan ke daftar tunggu</button>
+    <div class="rows" id="waitList" style="margin-top:16px"></div>
+    <p class="hint" id="waitEmpty">Daftar tunggu masih kosong. Kebanyakan keinginan hilang sendiri dalam 48 jam — itu uang yang selamat.</p>
+    <p class="hint">Centang barang kalau masa tunggunya selesai dan kamu sudah memutuskan. Daftar ini tersimpan selama halaman ini terbuka.</p>
+  </section>
+
+  <!-- 5. TES -->
+  <section class="card" id="tes">
+    <h2><span class="num">5</span> Tes 3 Pertanyaan: Butuh atau Pengin?</h2>
+    <p class="sub">Sebelum membayar, jawab jujur tiga pertanyaan ini untuk barang yang sedang kamu incar.</p>
+    <label class="flabel" for="tesBarang">Barang yang mau dibeli</label>
+    <input type="text" id="tesBarang" placeholder="Contoh: Jaket baru" autocomplete="off">
+    <div id="quiz"></div>
+    <div class="verdict" id="verdict"></div>
+    <button class="ghostbtn" type="button" id="resetQuiz">Ulangi tes</button>
+  </section>
+
+  <!-- RINGKASAN -->
+  <div class="summary">
+    <h2>Ringkasan bulan ini</h2>
+    <div class="line"><span>Gaji bulanan</span><b id="sumGaji">Rp0</b></div>
+    <div class="line"><span>Tabungan &amp; dana darurat (20%)</span><b id="sumTab">Rp0</b></div>
+    <div class="line"><span>Sisihan dana tahunan / bulan</span><b id="sumDana">Rp0</b></div>
+    <div class="line"><span>Total cicilan / bulan</span><b id="sumCicil">Rp0</b></div>
+    <div class="line"><span>Batas cicilan aman (⅓ gaji)</span><b id="sumLimit">Rp0</b></div>
+  </div>
+
+  <footer>
+    <p><b>Keluar dari Mode Bertahan</b> — dari seri keuangan 30 hari untuk gaji kecil.<br>
+    Langkah kecil yang konsisten mengalahkan niat besar yang cuma seminggu. Mulai dari gajian berikutnya.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var rp = new Intl.NumberFormat("id-ID");
+  function fmt(n){ n = Math.round(n||0); return "Rp" + rp.format(n); }
+  function parseRp(str){ var d = String(str||"").replace(/[^0-9]/g,""); return d ? parseInt(d,10) : 0; }
+  function formatInput(el){
+    var v = parseRp(el.value);
+    el.value = v ? rp.format(v) : "";
+    return v;
+  }
+  function el(id){ return document.getElementById(id); }
+
+  var state = { gaji: 0 };
+
+  /* ---------- 1. Bagi gaji ---------- */
+  var gajiInput = el("gajiInput");
+  function hitungBagi(){
+    state.gaji = parseRp(gajiInput.value);
+    var g = state.gaji;
+    el("amt70").textContent = fmt(g*0.70);
+    el("amt20").textContent = fmt(g*0.20);
+    el("amt10").textContent = fmt(g*0.10);
+    el("perHari").textContent = fmt(g*0.70/30) + " / hari";
+    el("amt20Year").textContent = fmt(g*0.20*12);
+    el("gajiEmpty").style.display = g>0 ? "none" : "block";
+    el("sumGaji").textContent = fmt(g);
+    el("sumTab").textContent = fmt(g*0.20);
+    hitungCicilan();
+  }
+  gajiInput.addEventListener("input", hitungBagi);
+  gajiInput.addEventListener("blur", function(){ formatInput(gajiInput); hitungBagi(); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gaji]"), function(btn){
+    btn.addEventListener("click", function(){
+      gajiInput.value = rp.format(parseInt(btn.getAttribute("data-gaji"),10));
+      hitungBagi();
+    });
+  });
+
+  /* ---------- 2. Cicilan ---------- */
+  var cicilRows = el("cicilRows");
+  function buatBarisCicilan(nama, nilai){
+    var row = document.createElement("div"); row.className = "rowline";
+    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder="Nama cicilan"; nm.value = nama||""; nm.setAttribute("aria-label","Nama cicilan");
+    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl cicil-val"; vl.placeholder="Rp / bulan"; vl.setAttribute("aria-label","Jumlah cicilan per bulan");
+    if(nilai) vl.value = rp.format(nilai);
+    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label","Hapus cicilan");
+    del.addEventListener("click", function(){ row.remove(); hitungCicilan(); });
+    vl.addEventListener("input", hitungCicilan);
+    vl.addEventListener("blur", function(){ formatInput(vl); hitungCicilan(); });
+    row.appendChild(nm); row.appendChild(vl); row.appendChild(del);
+    cicilRows.appendChild(row);
+  }
+  function totalCicilan(){
+    var t=0;
+    Array.prototype.forEach.call(cicilRows.querySelectorAll(".cicil-val"), function(i){ t += parseRp(i.value); });
+    return t;
+  }
+  function hitungCicilan(){
+    var g = state.gaji, total = totalCicilan(), limit = g/3;
+    el("cicilLimit").textContent = fmt(limit);
+    el("cicilTotal").textContent = fmt(total);
+    el("cicilPct").textContent = g>0 ? Math.round(total/g*100) + "%" : "0%";
+    el("cicilSisa").textContent = fmt(Math.max(0, limit-total));
+    var pakai = limit>0 ? total/limit : 0;
+    var bar = el("cicilBar");
+    bar.style.width = Math.min(100, pakai*100) + "%";
+    bar.className = pakai>1 ? "over" : (pakai>=0.8 ? "warn" : "");
+    el("cicilBarLabel").textContent = limit>0
+      ? "Kamu memakai " + Math.round(pakai*100) + "% dari batas aman " + fmt(limit) + "."
+      : "Isi gaji di alat nomor 1 untuk melihat batas amanmu.";
+    var over = g>0 && total>limit, ok = g>0 && total>0 && total<=limit;
+    el("cicilWarn").className = "alert danger" + (over ? " show" : "");
+    el("cicilOk").className = "alert ok" + (ok ? " show" : "");
+    el("sumCicil").textContent = fmt(total);
+    el("sumLimit").textContent = fmt(limit);
+  }
+  el("addCicil").addEventListener("click", function(){ buatBarisCicilan("", 0); });
+  buatBarisCicilan("Paylater belanja", 0);
+  buatBarisCicilan("Cicilan HP", 0);
+
+  /* ---------- 3. Dana tahunan ---------- */
+  var danaRows = el("danaRows");
+  function buatBarisDana(nama, nilai){
+    var row = document.createElement("div"); row.className = "rowline";
+    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder="Nama kebutuhan"; nm.value = nama||""; nm.setAttribute("aria-label","Nama kebutuhan tahunan");
+    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl dana-val"; vl.placeholder="Rp / tahun"; vl.setAttribute("aria-label","Jumlah per tahun");
+    if(nilai) vl.value = rp.format(nilai);
+    var per = document.createElement("div"); per.className="dana-per"; per.style.cssText="flex:none;min-width:104px;text-align:right;font-weight:800;font-size:14px"; per.textContent = "Rp0/bln";
+    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label","Hapus kebutuhan");
+    del.addEventListener("click", function(){ row.remove(); hitungDana(); });
+    vl.addEventListener("input", hitungDana);
+    vl.addEventListener("blur", function(){ formatInput(vl); hitungDana(); });
+    row.appendChild(nm); row.appendChild(vl); row.appendChild(per); row.appendChild(del);
+    danaRows.appendChild(row);
+  }
+  function hitungDana(){
+    var bulan = parseInt(el("danaBulan").value,10) || 12, total = 0;
+    Array.prototype.forEach.call(danaRows.querySelectorAll(".rowline"), function(row){
+      var v = parseRp(row.querySelector(".dana-val").value);
+      total += v;
+      row.querySelector(".dana-per").textContent = fmt(v/bulan) + "/bln";
+    });
+    el("danaTotal").textContent = fmt(total);
+    el("danaPerBulan").textContent = fmt(total/bulan);
+    el("sumDana").textContent = fmt(total/bulan);
+  }
+  el("addDana").addEventListener("click", function(){ buatBarisDana("", 0); });
+  el("danaBulan").addEventListener("change", hitungDana);
+  buatBarisDana("Lebaran & THR keluarga", 3000000);
+  buatBarisDana("Pajak & servis kendaraan", 1500000);
+  buatBarisDana("Sekolah anak & lainnya", 1500000);
+
+  /* ---------- 4. Tahan 48 jam ---------- */
+  var waitList = el("waitList");
+  var waits = [];
+  function sisaJam(item){ return 48 - (Date.now() - item.addedAt)/3600000; }
+  function renderWaits(){
+    waitList.innerHTML = "";
+    el("waitEmpty").style.display = waits.length ? "none" : "block";
+    waits.forEach(function(item){
+      var box = document.createElement("div"); box.className = "wait-item" + (item.done ? " done" : "");
+      var label = document.createElement("label");
+      var cb = document.createElement("input"); cb.type="checkbox"; cb.checked = !!item.done;
+      cb.setAttribute("aria-label","Tandai sudah diputuskan: " + item.name);
+      cb.addEventListener("change", function(){ item.done = cb.checked; renderWaits(); });
+      var txt = document.createElement("div");
+      var sisa = sisaJam(item), cd;
+      if(item.done){ cd = '<span class="countdown ready">Sudah diputuskan ✓</span>'; }
+      else if(sisa <= 0){ cd = '<span class="countdown ready">48 jam lewat — silakan putuskan dengan kepala dingin</span>'; }
+      else { var tm = Math.round(sisa*60); cd = '<span class="countdown">Sisa waktu tahan: ' + Math.floor(tm/60) + " jam " + (tm%60) + " menit</span>"; }
+      txt.innerHTML = '<div class="wname"></div><div class="wmeta"></div>' + cd;
+      txt.querySelector(".wname").textContent = item.name;
+      txt.querySelector(".wmeta").textContent = (item.price ? fmt(item.price) + " · " : "") + "ditambahkan " + item.addedLabel;
+      label.appendChild(cb); label.appendChild(txt);
+      var del = document.createElement("button"); del.type="button"; del.className="iconbtn del"; del.textContent="×"; del.setAttribute("aria-label","Hapus dari daftar tunggu");
+      del.addEventListener("click", function(){ waits = waits.filter(function(w){ return w.id !== item.id; }); renderWaits(); });
+      box.appendChild(label); box.appendChild(del);
+      waitList.appendChild(box);
+    });
+  }
+  function tambahTunggu(nama, harga, addedAt, labelWaktu){
+    waits.push({ id: Date.now() + Math.random(), name: nama, price: harga, addedAt: addedAt, addedLabel: labelWaktu, done: false });
+    renderWaits();
+  }
+  el("addWait").addEventListener("click", function(){
+    var nama = el("waitName").value.trim();
+    if(!nama){ el("waitName").focus(); return; }
+    tambahTunggu(nama, parseRp(el("waitPrice").value), Date.now(), "baru saja");
+    el("waitName").value = ""; el("waitPrice").value = "";
+  });
+  tambahTunggu("Contoh: Sepatu baru", 450000, Date.now() - 5*3600000, "5 jam lalu (contoh)");
+  setInterval(renderWaits, 60000);
+
+  /* ---------- 5. Tes butuh vs pengin ---------- */
+  var questions = [
+    "1. Kalau tidak beli sekarang, apakah aktivitas harianmu benar-benar terganggu? (barang lama rusak/habis dan tidak ada penggantinya)",
+    "2. Apakah kamu yakin akan memakai barang ini rutin — minimal tiap minggu — selama 3 bulan ke depan?",
+    "3. Apakah membeli barang ini tidak mengganggu tabungan 20% dan tidak menambah cicilan lewat batas aman?"
+  ];
+  var answers = [null, null, null];
+  var quiz = el("quiz");
+  questions.forEach(function(q, i){
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = q; box.appendChild(p);
+    var seg = document.createElement("div"); seg.className = "seg";
+    ["Ya","Tidak"].forEach(function(labelTxt){
+      var b = document.createElement("button"); b.type="button"; b.textContent = labelTxt;
+      b.addEventListener("click", function(){
+        answers[i] = (labelTxt === "Ya");
+        Array.prototype.forEach.call(seg.children, function(c){ c.className=""; });
+        b.className = answers[i] ? "sel-y" : "sel-n";
+        nilaiTes();
+      });
+      seg.appendChild(b);
+    });
+    box.appendChild(seg); quiz.appendChild(box);
+  });
+  function nilaiTes(){
+    var v = el("verdict");
+    if(answers.indexOf(null) !== -1){ v.className = "verdict"; v.innerHTML=""; return; }
+    var ya = answers.filter(Boolean).length;
+    var barang = el("tesBarang").value.trim() || "barang ini";
+    v.className = "verdict show " + (ya===3 ? "good" : ya===2 ? "mid" : "bad");
+    if(ya===3){ v.innerHTML = "<h3>Hasil: Cenderung BUTUH ✓</h3><p>Tiga-tiganya “Ya”. Boleh beli " + escapeHtml(barang) + " — tetap cari harga terbaik dan jangan pakai cicilan kalau bisa tunai.</p>"; }
+    else if(ya===2){ v.innerHTML = "<h3>Hasil: Ragu-ragu — tahan dulu 48 jam</h3><p>Ada satu jawaban “Tidak”. Masukkan " + escapeHtml(barang) + " ke daftar tunggu 48 jam di alat nomor 4, lalu putuskan lagi dengan kepala dingin.</p>"; }
+    else { v.innerHTML = "<h3>Hasil: Ini PENGIN, bukan butuh</h3><p>Mayoritas jawabanmu “Tidak”. Lewatkan dulu — uangnya lebih aman masuk tabungan. Kalau seminggu lagi masih kepikiran dan uang senang-senang masih ada, baru pikir ulang.</p>"; }
+  }
+  function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  el("tesBarang").addEventListener("input", nilaiTes);
+  el("resetQuiz").addEventListener("click", function(){
+    answers = [null,null,null];
+    Array.prototype.forEach.call(quiz.querySelectorAll(".seg button"), function(b){ b.className=""; });
+    el("tesBarang").value = "";
+    nilaiTes();
+  });
+
+  hitungBagi(); hitungCicilan(); hitungDana();
+})();
+</script>
+</body>
+</html>
