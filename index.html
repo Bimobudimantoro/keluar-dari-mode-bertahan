@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Keluar dari Mode Bertahan — Kalkulator Gaji</title>
+<title>Keluar dari Mode Bertahan — Low-Salary Finance Calculator</title>
+<meta name="description" content="A free, no-login finance calculator for low-wage workers and young families in Indonesia: 70/20/10 salary split, installment safety check, sinking fund, 48-hour rule, and need-vs-want test. English / Bahasa Indonesia." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +34,10 @@ input[type="checkbox"]{width:22px;height:22px;accent-color:var(--brand);flex:non
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
 
 /* Hero */
-.hero{padding:28px 0 8px}
+.hero{padding:28px 0 8px;position:relative}
+.langtoggle{position:absolute;top:20px;right:0;display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.langtoggle button{border:none;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:13px;padding:8px 14px;cursor:pointer;min-height:44px}
+.langtoggle button.active{background:var(--brand);color:var(--brand-ink)}
 .hero .badge{display:inline-block;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
 .hero h1{font-size:32px;line-height:1.15;margin:14px 0 8px;font-weight:800;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--brand)}
@@ -139,131 +143,134 @@ footer b{color:var(--ink)}
 <div class="wrap">
 
   <header class="hero">
-    <span class="badge">Seri Keuangan · Keluar dari Mode Bertahan</span>
-    <h1>Gaji kecil pun bisa <em>punya rencana.</em></h1>
-    <p>Lima alat sederhana dalam satu halaman: bagi gaji 70/20/10, cek cicilan, siapkan dana tahunan, tahan keinginan 48 jam, dan tes butuh vs pengin sebelum membeli. Langsung pakai di HP — tanpa login, tanpa password.</p>
+    <div class="langtoggle" role="group" aria-label="Language / Bahasa"><button type="button" id="langEn" class="active">EN</button><button type="button" id="langId">ID</button></div>
+    <span class="badge"><span data-i18n data-en="Personal Finance Series · Out of Survival Mode" data-id="Seri Keuangan · Keluar dari Mode Bertahan">Personal Finance Series · Out of Survival Mode</span></span>
+    <h1><span data-i18n data-en="Even a small salary can <em>have a plan.</em>" data-id="Gaji kecil pun bisa <em>punya rencana.</em>">Even a small salary can <em>have a plan.</em></span></h1>
+    <p><span data-i18n data-en="Five simple tools on one page: split your salary 70/20/10, check your installments, save for annual costs, wait 48 hours before impulse buys, and test need vs want before you pay. Works right on your phone — no login, no password." data-id="Lima alat sederhana dalam satu halaman: bagi gaji 70/20/10, cek cicilan, siapkan dana tahunan, tahan keinginan 48 jam, dan tes butuh vs pengin sebelum membeli. Langsung pakai di HP — tanpa login, tanpa password.">Five simple tools on one page: split your salary 70/20/10, check your installments, save for annual costs, wait 48 hours before impulse buys, and test need vs want before you pay. Works right on your phone — no login, no password.</span></p>
     <div class="points">
-      <span>✓ Tanpa daftar</span><span>✓ Bahasa sederhana</span><span>✓ Hitungan otomatis</span><span>✓ Gratis</span>
+      <span><span data-i18n data-en="✓ No sign-up" data-id="✓ Tanpa daftar">✓ No sign-up</span></span><span><span data-i18n data-en="✓ Plain language" data-id="✓ Bahasa sederhana">✓ Plain language</span></span><span><span data-i18n data-en="✓ Automatic math" data-id="✓ Hitungan otomatis">✓ Automatic math</span></span><span><span data-i18n data-en="✓ Free" data-id="✓ Gratis">✓ Free</span></span>
     </div>
   </header>
 
-  <nav class="tabs" aria-label="Menu alat">
+  <nav class="tabs" aria-label="Tools menu">
     <div class="row">
-      <a href="#bagi">1 · Bagi Gaji</a>
-      <a href="#cicilan">2 · Cek Cicilan</a>
-      <a href="#dana">3 · Dana Tahunan</a>
-      <a href="#tahan">4 · Tahan 48 Jam</a>
-      <a href="#tes">5 · Tes Beli</a>
+      <a href="#bagi"><span data-i18n data-en="1 · Salary Split" data-id="1 · Bagi Gaji">1 · Salary Split</span></a>
+      <a href="#cicilan"><span data-i18n data-en="2 · Installments" data-id="2 · Cek Cicilan">2 · Installments</span></a>
+      <a href="#dana"><span data-i18n data-en="3 · Annual Fund" data-id="3 · Dana Tahunan">3 · Annual Fund</span></a>
+      <a href="#tahan"><span data-i18n data-en="4 · 48-Hour Rule" data-id="4 · Tahan 48 Jam">4 · 48-Hour Rule</span></a>
+      <a href="#tes"><span data-i18n data-en="5 · Need or Want?" data-id="5 · Tes Beli">5 · Need or Want?</span></a>
     </div>
   </nav>
 
   <!-- 1. BAGI GAJI -->
   <section class="card" id="bagi">
-    <h2><span class="num">1</span> Bagi Gaji 70 / 20 / 10</h2>
-    <p class="sub">Aturan untuk gaji kecil: 70% untuk hidup, 20% untuk tabungan &amp; dana darurat, 10% untuk senang-senang. Bukan 50/30/20 — itu untuk gaji besar.</p>
-    <label class="flabel" for="gajiInput">Gaji bulanan kamu (Rp)</label>
-    <input type="text" inputmode="numeric" id="gajiInput" placeholder="Contoh: 3.000.000" autocomplete="off">
-    <div class="chips" aria-label="Pilihan cepat gaji">
-      <button class="chip" type="button" data-gaji="2000000">Rp2 juta</button>
-      <button class="chip" type="button" data-gaji="3000000">Rp3 juta</button>
-      <button class="chip" type="button" data-gaji="4000000">Rp4 juta</button>
-      <button class="chip" type="button" data-gaji="5000000">Rp5 juta</button>
+    <h2><span class="num">1</span> <span data-i18n data-en="Salary Split 70 / 20 / 10" data-id="Bagi Gaji 70 / 20 / 10">Salary Split 70 / 20 / 10</span></h2>
+    <p class="sub"><span data-i18n data-en="The rule for a small salary: 70% for living costs, 20% for savings &amp;amp; emergency fund, 10% for fun. Not 50/30/20 — that one is for big salaries." data-id="Aturan untuk gaji kecil: 70% untuk hidup, 20% untuk tabungan &amp;amp; dana darurat, 10% untuk senang-senang. Bukan 50/30/20 — itu untuk gaji besar.">The rule for a small salary: 70% for living costs, 20% for savings &amp; emergency fund, 10% for fun. Not 50/30/20 — that one is for big salaries.</span></p>
+    <label class="flabel" for="gajiInput"><span data-i18n data-en="Your monthly salary (IDR / Rp)" data-id="<span data-i18n data-en="Monthly salary" data-id="Gaji bulanan">Monthly salary</span> kamu (Rp)">Your monthly salary (IDR / Rp)</span></label>
+    <input type="text" inputmode="numeric" id="gajiInput" placeholder="Example: 3,000,000" data-ph-en="Example: 3,000,000" data-ph-id="Contoh: 3.000.000" autocomplete="off">
+    <div class="chips" aria-label="Quick salary choices">
+      <button class="chip" type="button" data-gaji="2000000"><span data-i18n data-en="Rp2 million" data-id="Rp2 juta">Rp2 million</span></button>
+      <button class="chip" type="button" data-gaji="3000000"><span data-i18n data-en="Rp3 million" data-id="Rp3 juta">Rp3 million</span></button>
+      <button class="chip" type="button" data-gaji="4000000"><span data-i18n data-en="Rp4 million" data-id="Rp4 juta">Rp4 million</span></button>
+      <button class="chip" type="button" data-gaji="5000000"><span data-i18n data-en="Rp5 million" data-id="Rp5 juta">Rp5 million</span></button>
     </div>
 
     <div id="splitResult">
       <div class="splitbar" aria-hidden="true"><div class="b70" style="width:70%"></div><div class="b20" style="width:20%"></div><div class="b10" style="width:10%"></div></div>
       <div class="split-list">
         <div class="split-item"><span class="dot" style="background:#0b6b4f"></span>
-          <div><div class="t">Kebutuhan hidup — 70%</div><div class="d">Makan, kos/kontrakan, transport, pulsa, listrik, kebutuhan anak.</div></div>
+          <div><div class="t"><span data-i18n data-en="Living costs — 70%" data-id="Kebutuhan hidup — 70%">Living costs — 70%</span></div><div class="d"><span data-i18n data-en="Food, rent, transport, phone, electricity, kids' needs." data-id="Makan, kos/kontrakan, transport, pulsa, listrik, kebutuhan anak.">Food, rent, transport, phone, electricity, kids' needs.</span></div></div>
           <div class="amt"><span id="amt70">Rp0</span><small id="perHari">Rp0 / hari</small></div></div>
         <div class="split-item"><span class="dot" style="background:#0e7c86"></span>
-          <div><div class="t">Tabungan &amp; dana darurat — 20%</div><div class="d">Pindahkan di hari gajian, sebelum uangnya “menguap”.</div></div>
-          <div class="amt"><span id="amt20">Rp0</span><small>per bulan</small></div></div>
+          <div><div class="t"><span data-i18n data-en="Savings &amp;amp; emergency fund — 20%" data-id="Tabungan &amp;amp; dana darurat — 20%">Savings &amp; emergency fund — 20%</span></div><div class="d"><span data-i18n data-en="Move it on payday, before the money “evaporates”." data-id="Pindahkan di hari gajian, sebelum uangnya “menguap”.">Move it on payday, before the money “evaporates”.</span></div></div>
+          <div class="amt"><span id="amt20">Rp0</span><small><span data-i18n data-en="per month" data-id="per bulan">per month</span></small></div></div>
         <div class="split-item"><span class="dot" style="background:#d97706"></span>
-          <div><div class="t">Senang-senang — 10%</div><div class="d">Jajan, hiburan, traktiran. Habis ya berhenti — tanpa rasa bersalah.</div></div>
-          <div class="amt"><span id="amt10">Rp0</span><small>per bulan</small></div></div>
+          <div><div class="t"><span data-i18n data-en="Fun money — 10%" data-id="Senang-senang — 10%">Fun money — 10%</span></div><div class="d"><span data-i18n data-en="Snacks, entertainment, treating friends. When it's gone, stop — no guilt." data-id="Jajan, hiburan, traktiran. Habis ya berhenti — tanpa rasa bersalah.">Snacks, entertainment, treating friends. When it's gone, stop — no guilt.</span></div></div>
+          <div class="amt"><span id="amt10">Rp0</span><small><span data-i18n data-en="per month" data-id="per bulan">per month</span></small></div></div>
       </div>
-      <p class="hint">Dalam setahun, porsi 20% saja menjadi <b id="amt20Year">Rp0</b> — awal dana daruratmu.</p>
+      <p class="hint"><span data-i18n data-en="In one year, the 20% slice alone becomes" data-id="Dalam setahun, porsi 20% saja menjadi">In one year, the 20% slice alone becomes</span> <b id="amt20Year">Rp0</b> <span data-i18n data-en="— the start of your emergency fund." data-id="— awal dana daruratmu.">— the start of your emergency fund.</span></p>
     </div>
-    <div class="empty-note" id="gajiEmpty">Isi gaji dulu di atas, semua alat di halaman ini akan memakai angka itu.</div>
+    <div class="empty-note" id="gajiEmpty"><span data-i18n data-en="Enter your salary above first — every tool on this page will use that number." data-id="Isi gaji dulu di atas, semua alat di halaman ini akan memakai angka itu.">Enter your salary above first — every tool on this page will use that number.</span></div>
   </section>
 
   <!-- 2. CICILAN -->
   <section class="card" id="cicilan">
-    <h2><span class="num">2</span> Cek Cicilan &amp; Paylater</h2>
-    <p class="sub">Batas aman: total semua cicilan maksimal <b>sepertiga gaji</b>. Lewat dari itu, gaji habis sebelum tengah bulan.</p>
+    <h2><span class="num">2</span> <span data-i18n data-en="Installment &amp;amp; Paylater Check" data-id="Cek Cicilan &amp;amp; Paylater">Installment &amp; Paylater Check</span></h2>
+    <p class="sub"><span data-i18n data-en="Safe limit: all installments together should be at most <b>one-third of your salary</b>. Beyond that, the money runs out before mid-month." data-id="Batas aman: total semua cicilan maksimal <b>sepertiga gaji</b>. Lewat dari itu, gaji habis sebelum tengah bulan.">Safe limit: all installments together should be at most <b>one-third of your salary</b>. Beyond that, the money runs out before mid-month.</span></p>
     <div class="statgrid">
-      <div class="stat"><div class="k">Batas aman (⅓ gaji)</div><div class="v" id="cicilLimit">Rp0</div></div>
-      <div class="stat"><div class="k">Total cicilan kamu</div><div class="v" id="cicilTotal">Rp0</div></div>
-      <div class="stat"><div class="k">Porsi dari gaji</div><div class="v" id="cicilPct">0%</div></div>
-      <div class="stat"><div class="k">Sisa ruang cicilan</div><div class="v" id="cicilSisa">Rp0</div></div>
+      <div class="stat"><div class="k"><span data-i18n data-en="Safe limit (⅓ of salary)" data-id="Batas aman (⅓ gaji)">Safe limit (⅓ of salary)</span></div><div class="v" id="cicilLimit">Rp0</div></div>
+      <div class="stat"><div class="k"><span data-i18n data-en="Your total installments" data-id="Total cicilan kamu">Your total installments</span></div><div class="v" id="cicilTotal">Rp0</div></div>
+      <div class="stat"><div class="k"><span data-i18n data-en="Share of salary" data-id="Porsi dari gaji">Share of salary</span></div><div class="v" id="cicilPct">0%</div></div>
+      <div class="stat"><div class="k"><span data-i18n data-en="Installment room left" data-id="Sisa ruang cicilan">Installment room left</span></div><div class="v" id="cicilSisa">Rp0</div></div>
     </div>
     <div class="meter" aria-hidden="true"><div id="cicilBar"></div></div>
-    <p class="hint" id="cicilBarLabel">Bar menunjukkan pemakaian batas amanmu.</p>
-    <div class="alert danger" id="cicilWarn">⚠ <b>Bahaya:</b> total cicilanmu sudah lewat sepertiga gaji. Tahan dulu cicilan baru — lunasi yang bunganya paling besar atau yang paling kecil dulu sampai di bawah batas.</div>
-    <div class="alert ok" id="cicilOk">✓ Masih aman. Total cicilanmu di bawah sepertiga gaji — pertahankan, dan jangan tergoda paylater baru hanya karena “cicilan 0%”.</div>
+    <p class="hint" id="cicilBarLabel"><span data-i18n data-en="The bar shows how much of your safe limit you use." data-id="Bar menunjukkan pemakaian batas amanmu.">The bar shows how much of your safe limit you use.</span></p>
+    <div class="alert danger" id="cicilWarn"><span data-i18n data-en="⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit." data-id="⚠ <b>Bahaya:</b> total cicilanmu sudah lewat sepertiga gaji. Tahan dulu cicilan baru — lunasi yang bunganya paling besar atau yang paling kecil dulu sampai di bawah batas.">⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit.</span></div>
+    <div class="alert ok" id="cicilOk"><span data-i18n data-en="✓ Still safe. Your installments are under one-third of your salary — keep it that way, and don't fall for a new paylater just because it says “0% installments”." data-id="✓ Masih aman. Total cicilanmu di bawah sepertiga gaji — pertahankan, dan jangan tergoda paylater baru hanya karena “cicilan 0%”.">✓ Still safe. Your installments are under one-third of your salary — keep it that way, and don't fall for a new paylater just because it says “0% installments”.</span></div>
 
-    <label class="flabel">Daftar cicilan per bulan</label>
+    <label class="flabel"><span data-i18n data-en="Your monthly installments" data-id="Daftar cicilan per bulan">Your monthly installments</span></label>
     <div class="rows" id="cicilRows"></div>
-    <button class="addbtn" type="button" id="addCicil">+ Tambah cicilan</button>
-    <p class="hint">Contoh: motor, HP, paylater belanja, kartu kredit, pinjol. Tulis semuanya — yang tidak ditulis tetap memotong gaji.</p>
+    <button class="addbtn" type="button" id="addCicil"><span data-i18n data-en="+ Add installment" data-id="+ Tambah cicilan">+ Add installment</span></button>
+    <p class="hint"><span data-i18n data-en="Examples: motorbike, phone, shopping paylater, credit card, online loans. Write them all down — the ones you skip still cut your salary." data-id="Contoh: motor, HP, paylater belanja, kartu kredit, pinjol. Tulis semuanya — yang tidak ditulis tetap memotong gaji.">Examples: motorbike, phone, shopping paylater, credit card, online loans. Write them all down — the ones you skip still cut your salary.</span></p>
   </section>
 
   <!-- 3. DANA TAHUNAN -->
   <section class="card" id="dana">
-    <h2><span class="num">3</span> Dana Tahunan (Sinking Fund)</h2>
-    <p class="sub">Pengeluaran tahunan terasa “mendadak” padahal datangnya pasti. Cicil pelan-pelan tiap bulan supaya tidak jadi utang.</p>
+    <h2><span class="num">3</span> <span data-i18n data-en="Annual Fund (Sinking Fund)" data-id="Dana Tahunan (Sinking Fund)">Annual Fund (Sinking Fund)</span></h2>
+    <p class="sub"><span data-i18n data-en="Annual expenses feel “sudden”, but they arrive on schedule. Save a little every month so they never become debt." data-id="Pengeluaran tahunan terasa “mendadak” padahal datangnya pasti. Cicil pelan-pelan tiap bulan supaya tidak jadi utang.">Annual expenses feel “sudden”, but they arrive on schedule. Save a little every month so they never become debt.</span></p>
     <div class="rows" id="danaRows"></div>
-    <button class="addbtn" type="button" id="addDana">+ Tambah kebutuhan tahunan</button>
-    <label class="flabel" for="danaBulan">Mau dikumpulkan dalam berapa bulan?</label>
+    <button class="addbtn" type="button" id="addDana"><span data-i18n data-en="+ Add annual expense" data-id="+ Tambah kebutuhan tahunan">+ Add annual expense</span></button>
+    <label class="flabel" for="danaBulan"><span data-i18n data-en="Save up over how many months?" data-id="Mau dikumpulkan dalam berapa bulan?">Save up over how many months?</span></label>
     <select id="danaBulan">
-      <option value="6">6 bulan</option>
-      <option value="10">10 bulan</option>
-      <option value="12" selected>12 bulan (setahun)</option>
+      <option value="6" data-i18n data-en="6 months" data-id="6 bulan">6 months</option>
+      <option value="10" data-i18n data-en="10 months" data-id="10 bulan">10 months</option>
+      <option value="12" selected data-i18n data-en="12 months (one year)" data-id="12 bulan (setahun)">12 months (one year)</option>
     </select>
-    <div class="totalbox"><div><div class="k">Total kebutuhan setahun</div><div class="k" id="danaPerItemNote">Rincian per pos tertera di tiap baris</div></div><div class="v" id="danaTotal">Rp0</div></div>
-    <div class="totalbox" style="margin-top:10px"><div class="k">Yang harus disisihkan</div><div class="v"><span id="danaPerBulan">Rp0</span> / bulan</div></div>
-    <p class="hint">Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.</p>
+    <div class="totalbox"><div><div class="k"><span data-i18n data-en="Total annual expenses" data-id="Total kebutuhan setahun">Total annual expenses</span></div><div class="k" id="danaPerItemNote"><span data-i18n data-en="Per-item monthly amount is on each row" data-id="Rincian per pos tertera di tiap baris">Per-item monthly amount is on each row</span></div></div><div class="v" id="danaTotal">Rp0</div></div>
+    <div class="totalbox" style="margin-top:10px"><div class="k"><span data-i18n data-en="You need to set aside" data-id="Yang harus disisihkan">You need to set aside</span></div><div class="v"><span id="danaPerBulan">Rp0</span> <span data-i18n data-en="/ month" data-id="/ bulan">/ month</span></div></div>
+    <p class="hint"><span data-i18n data-en="Classic example: Rp6,000,000 a year = just set aside <b>Rp500,000 per month</b>. Take it from the 20% savings slice in tool number 1." data-id="Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.">Classic example: Rp6,000,000 a year = just set aside <b>Rp500,000 per month</b>. Take it from the 20% savings slice in tool number 1.</span></p>
   </section>
 
   <!-- 4. TAHAN 48 JAM -->
   <section class="card" id="tahan">
-    <h2><span class="num">4</span> Aturan Tahan 48 Jam</h2>
-    <p class="sub">Lihat barang yang kamu pengin? Jangan langsung beli. Masukkan ke daftar tunggu, tunggu 48 jam. Kalau setelah 48 jam masih butuh dan uangnya ada — baru putuskan.</p>
-    <label class="flabel" for="waitName">Nama barang</label>
-    <input type="text" id="waitName" placeholder="Contoh: Sepatu lari" autocomplete="off">
-    <label class="flabel" for="waitPrice">Harga (Rp)</label>
-    <input type="text" inputmode="numeric" id="waitPrice" placeholder="Contoh: 450.000" autocomplete="off">
-    <button class="addbtn" type="button" id="addWait">+ Masukkan ke daftar tunggu</button>
+    <h2><span class="num">4</span> <span data-i18n data-en="The 48-Hour Rule" data-id="Aturan Tahan 48 Jam">The 48-Hour Rule</span></h2>
+    <p class="sub"><span data-i18n data-en="See something you want? Don't buy it yet. Put it on the waiting list for 48 hours. If you still need it after 48 hours and the money is there — then decide." data-id="Lihat barang yang kamu pengin? Jangan langsung beli. Masukkan ke daftar tunggu, tunggu 48 jam. Kalau setelah 48 jam masih butuh dan uangnya ada — baru putuskan.">See something you want? Don't buy it yet. Put it on the waiting list for 48 hours. If you still need it after 48 hours and the money is there — then decide.</span></p>
+    <label class="flabel" for="waitName"><span data-i18n data-en="Item name" data-id="Nama barang">Item name</span></label>
+    <input type="text" id="waitName" placeholder="Example: Running shoes" data-ph-en="Example: Running shoes" data-ph-id="Contoh: Sepatu lari" autocomplete="off">
+    <label class="flabel" for="waitPrice"><span data-i18n data-en="Price (IDR / Rp)" data-id="Harga (Rp)">Price (IDR / Rp)</span></label>
+    <input type="text" inputmode="numeric" id="waitPrice" placeholder="Example: 450,000" data-ph-en="Example: 450,000" data-ph-id="Contoh: 450.000" autocomplete="off">
+    <button class="addbtn" type="button" id="addWait"><span data-i18n data-en="+ Add to waiting list" data-id="+ Masukkan ke daftar tunggu">+ Add to waiting list</span></button>
     <div class="rows" id="waitList" style="margin-top:16px"></div>
-    <p class="hint" id="waitEmpty">Daftar tunggu masih kosong. Kebanyakan keinginan hilang sendiri dalam 48 jam — itu uang yang selamat.</p>
-    <p class="hint">Centang barang kalau masa tunggunya selesai dan kamu sudah memutuskan. Daftar ini tersimpan selama halaman ini terbuka.</p>
+    <p class="hint" id="waitEmpty"><span data-i18n data-en="The waiting list is empty. Most urges disappear within 48 hours — that is money saved." data-id="Daftar tunggu masih kosong. Kebanyakan keinginan hilang sendiri dalam 48 jam — itu uang yang selamat.">The waiting list is empty. Most urges disappear within 48 hours — that is money saved.</span></p>
+    <p class="hint"><span data-i18n data-en="Tick an item when its wait is over and you have decided. This list stays while this page is open." data-id="Centang barang kalau masa tunggunya selesai dan kamu sudah memutuskan. Daftar ini tersimpan selama halaman ini terbuka.">Tick an item when its wait is over and you have decided. This list stays while this page is open.</span></p>
   </section>
 
   <!-- 5. TES -->
   <section class="card" id="tes">
-    <h2><span class="num">5</span> Tes 3 Pertanyaan: Butuh atau Pengin?</h2>
-    <p class="sub">Sebelum membayar, jawab jujur tiga pertanyaan ini untuk barang yang sedang kamu incar.</p>
-    <label class="flabel" for="tesBarang">Barang yang mau dibeli</label>
-    <input type="text" id="tesBarang" placeholder="Contoh: Jaket baru" autocomplete="off">
+    <h2><span class="num">5</span> <span data-i18n data-en="3-Question Test: Need or Want?" data-id="Tes 3 Pertanyaan: Butuh atau Pengin?">3-Question Test: Need or Want?</span></h2>
+    <p class="sub"><span data-i18n data-en="Before you pay, answer these three questions honestly about the item you want." data-id="Sebelum membayar, jawab jujur tiga pertanyaan ini untuk barang yang sedang kamu incar.">Before you pay, answer these three questions honestly about the item you want.</span></p>
+    <label class="flabel" for="tesBarang"><span data-i18n data-en="Item you want to buy" data-id="Barang yang mau dibeli">Item you want to buy</span></label>
+    <input type="text" id="tesBarang" placeholder="Example: A new jacket" data-ph-en="Example: A new jacket" data-ph-id="Contoh: Jaket baru" autocomplete="off">
     <div id="quiz"></div>
     <div class="verdict" id="verdict"></div>
-    <button class="ghostbtn" type="button" id="resetQuiz">Ulangi tes</button>
+    <button class="ghostbtn" type="button" id="resetQuiz"><span data-i18n data-en="Restart test" data-id="Ulangi tes">Restart test</span></button>
   </section>
 
   <!-- RINGKASAN -->
   <div class="summary">
-    <h2>Ringkasan bulan ini</h2>
+    <h2><span data-i18n data-en="This month at a glance" data-id="Ringkasan bulan ini">This month at a glance</span></h2>
     <div class="line"><span>Gaji bulanan</span><b id="sumGaji">Rp0</b></div>
-    <div class="line"><span>Tabungan &amp; dana darurat (20%)</span><b id="sumTab">Rp0</b></div>
-    <div class="line"><span>Sisihan dana tahunan / bulan</span><b id="sumDana">Rp0</b></div>
-    <div class="line"><span>Total cicilan / bulan</span><b id="sumCicil">Rp0</b></div>
-    <div class="line"><span>Batas cicilan aman (⅓ gaji)</span><b id="sumLimit">Rp0</b></div>
+    <div class="line"><span><span data-i18n data-en="Savings &amp;amp; emergency fund (20%)" data-id="Tabungan &amp;amp; dana darurat (20%)">Savings &amp; emergency fund (20%)</span></span><b id="sumTab">Rp0</b></div>
+    <div class="line"><span><span data-i18n data-en="Annual fund set-aside / month" data-id="Sisihan dana tahunan / bulan">Annual fund set-aside / month</span></span><b id="sumDana">Rp0</b></div>
+    <div class="line"><span><span data-i18n data-en="Total installments / month" data-id="Total cicilan / bulan">Total installments / month</span></span><b id="sumCicil">Rp0</b></div>
+    <div class="line"><span><span data-i18n data-en="Safe installment limit (⅓ of salary)" data-id="Batas cicilan aman (⅓ gaji)">Safe installment limit (⅓ of salary)</span></span><b id="sumLimit">Rp0</b></div>
   </div>
 
   <footer>
-    <p><b>Keluar dari Mode Bertahan</b> — dari seri keuangan 30 hari untuk gaji kecil.<br>
-    Langkah kecil yang konsisten mengalahkan niat besar yang cuma seminggu. Mulai dari gajian berikutnya.</p>
+    <p><span data-i18n data-en="<b>Keluar dari Mode Bertahan (Out of Survival Mode)</b> — from a 30-day personal-finance series for low salaries in Indonesia.<br>
+    Small consistent steps beat big intentions that last a week. Start with your next payday." data-id="<b>Keluar dari Mode Bertahan</b> — dari seri keuangan 30 hari untuk gaji kecil.<br>
+    Langkah kecil yang konsisten mengalahkan niat besar yang cuma seminggu. Mulai dari gajian berikutnya."><b>Keluar dari Mode Bertahan (Out of Survival Mode)</b> — from a 30-day personal-finance series for low salaries in Indonesia.<br>
+    Small consistent steps beat big intentions that last a week. Start with your next payday.</span></p>
   </footer>
 </div>
 
@@ -280,6 +287,57 @@ footer b{color:var(--ink)}
   }
   function el(id){ return document.getElementById(id); }
 
+  var lang = "en";
+  try { var savedLang = localStorage.getItem("kmb-lang"); if(savedLang === "id" || savedLang === "en") lang = savedLang; } catch(e) {}
+  var STR = {
+    en: {
+      perDay: " / day", installName: "Installment name", installAmt: "IDR / month", delInstall: "Delete installment",
+      barUse: function(pct, limit){ return "You are using " + pct + "% of your safe limit of " + limit + "."; },
+      barEmpty: "Enter your salary in tool number 1 to see your safe limit.",
+      annualName: "Expense name", annualAmt: "IDR / year", delAnnual: "Delete expense", perMonthShort: "/mo",
+      decided: "Decided ✓", waitOver: "48 hours passed — decide with a cool head",
+      waitLeft: function(h,m){ return "Time left to wait: " + h + "h " + m + "m"; },
+      added: "added ", justNow: "just now", exampleItem: "Example: New shoes", exampleAdded: "5 hours ago (example)",
+      markDecided: "Mark as decided: ", delWait: "Remove from waiting list",
+      paylaterExample: "Shopping paylater", phoneExample: "Phone installment",
+      lebaran: "Eid & family holiday gifts", vehicle: "Vehicle tax & service", school: "Kids' school & other",
+      yes: "Yes", no: "No",
+      q1: "1. If you don't buy it now, will your daily life really be disrupted? (the old one is broken/gone and there is no replacement)",
+      q2: "2. Are you sure you will use it regularly — at least every week — for the next 3 months?",
+      q3: "3. Will buying it leave your 20% savings untouched and keep installments under the safe limit?",
+      thisItem: "this item",
+      vNeedH: "Result: Likely a NEED ✓",
+      vNeedP: function(b){ return "All three answers are “Yes”. You may buy " + b + " — still look for the best price and pay cash instead of installments if you can."; },
+      vMidH: "Result: Unsure — wait 48 hours",
+      vMidP: function(b){ return "One answer is “No”. Put " + b + " on the 48-hour waiting list in tool number 4, then decide again with a cool head."; },
+      vWantH: "Result: This is a WANT, not a need",
+      vWantP: "Most of your answers are “No”. Skip it for now — the money is safer in savings. If you still think about it in a week and fun money remains, reconsider then."
+    },
+    id: {
+      perDay: " / hari", installName: "Nama cicilan", installAmt: "Rp / bulan", delInstall: "Hapus cicilan",
+      barUse: function(pct, limit){ return "Kamu memakai " + pct + "% dari batas aman " + limit + "."; },
+      barEmpty: "Isi gaji di alat nomor 1 untuk melihat batas amanmu.",
+      annualName: "Nama kebutuhan", annualAmt: "Rp / tahun", delAnnual: "Hapus kebutuhan", perMonthShort: "/bln",
+      decided: "Sudah diputuskan ✓", waitOver: "48 jam lewat — silakan putuskan dengan kepala dingin",
+      waitLeft: function(h,m){ return "Sisa waktu tahan: " + h + " jam " + m + " menit"; },
+      added: "ditambahkan ", justNow: "baru saja", exampleItem: "Contoh: Sepatu baru", exampleAdded: "5 jam lalu (contoh)",
+      markDecided: "Tandai sudah diputuskan: ", delWait: "Hapus dari daftar tunggu",
+      paylaterExample: "Paylater belanja", phoneExample: "Cicilan HP",
+      lebaran: "Lebaran & THR keluarga", vehicle: "Pajak & servis kendaraan", school: "Sekolah anak & lainnya",
+      yes: "Ya", no: "Tidak",
+      q1: "1. Kalau tidak beli sekarang, apakah aktivitas harianmu benar-benar terganggu? (barang lama rusak/habis dan tidak ada penggantinya)",
+      q2: "2. Apakah kamu yakin akan memakai barang ini rutin — minimal tiap minggu — selama 3 bulan ke depan?",
+      q3: "3. Apakah membeli barang ini tidak mengganggu tabungan 20% dan tidak menambah cicilan lewat batas aman?",
+      thisItem: "barang ini",
+      vNeedH: "Hasil: Cenderung BUTUH ✓",
+      vNeedP: function(b){ return "Tiga-tiganya “Ya”. Boleh beli " + b + " — tetap cari harga terbaik dan jangan pakai cicilan kalau bisa tunai."; },
+      vMidH: "Hasil: Ragu-ragu — tahan dulu 48 jam",
+      vMidP: function(b){ return "Ada satu jawaban “Tidak”. Masukkan " + b + " ke daftar tunggu 48 jam di alat nomor 4, lalu putuskan lagi dengan kepala dingin."; },
+      vWantH: "Hasil: Ini PENGIN, bukan butuh",
+      vWantP: "Mayoritas jawabanmu “Tidak”. Lewatkan dulu — uangnya lebih aman masuk tabungan. Kalau seminggu lagi masih kepikiran dan uang senang-senang masih ada, baru pikir ulang."
+    }
+  };
+  function t(){ return STR[lang]; }
   var state = { gaji: 0 };
 
   /* ---------- 1. Bagi gaji ---------- */
@@ -290,7 +348,7 @@ footer b{color:var(--ink)}
     el("amt70").textContent = fmt(g*0.70);
     el("amt20").textContent = fmt(g*0.20);
     el("amt10").textContent = fmt(g*0.10);
-    el("perHari").textContent = fmt(g*0.70/30) + " / hari";
+    el("perHari").textContent = fmt(g*0.70/30) + t().perDay;
     el("amt20Year").textContent = fmt(g*0.20*12);
     el("gajiEmpty").style.display = g>0 ? "none" : "block";
     el("sumGaji").textContent = fmt(g);
@@ -310,10 +368,10 @@ footer b{color:var(--ink)}
   var cicilRows = el("cicilRows");
   function buatBarisCicilan(nama, nilai){
     var row = document.createElement("div"); row.className = "rowline";
-    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder="Nama cicilan"; nm.value = nama||""; nm.setAttribute("aria-label","Nama cicilan");
-    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl cicil-val"; vl.placeholder="Rp / bulan"; vl.setAttribute("aria-label","Jumlah cicilan per bulan");
+    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder=t().installName; nm.value = nama||""; nm.setAttribute("aria-label",t().installName);
+    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl cicil-val"; vl.placeholder=t().installAmt; vl.setAttribute("aria-label",t().installAmt);
     if(nilai) vl.value = rp.format(nilai);
-    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label","Hapus cicilan");
+    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label",t().delInstall);
     del.addEventListener("click", function(){ row.remove(); hitungCicilan(); });
     vl.addEventListener("input", hitungCicilan);
     vl.addEventListener("blur", function(){ formatInput(vl); hitungCicilan(); });
@@ -336,8 +394,8 @@ footer b{color:var(--ink)}
     bar.style.width = Math.min(100, pakai*100) + "%";
     bar.className = pakai>1 ? "over" : (pakai>=0.8 ? "warn" : "");
     el("cicilBarLabel").textContent = limit>0
-      ? "Kamu memakai " + Math.round(pakai*100) + "% dari batas aman " + fmt(limit) + "."
-      : "Isi gaji di alat nomor 1 untuk melihat batas amanmu.";
+      ? t().barUse(Math.round(pakai*100), fmt(limit))
+      : t().barEmpty;
     var over = g>0 && total>limit, ok = g>0 && total>0 && total<=limit;
     el("cicilWarn").className = "alert danger" + (over ? " show" : "");
     el("cicilOk").className = "alert ok" + (ok ? " show" : "");
@@ -345,18 +403,18 @@ footer b{color:var(--ink)}
     el("sumLimit").textContent = fmt(limit);
   }
   el("addCicil").addEventListener("click", function(){ buatBarisCicilan("", 0); });
-  buatBarisCicilan("Paylater belanja", 0);
-  buatBarisCicilan("Cicilan HP", 0);
+  buatBarisCicilan(t().paylaterExample, 0);
+  buatBarisCicilan(t().phoneExample, 0);
 
   /* ---------- 3. Dana tahunan ---------- */
   var danaRows = el("danaRows");
   function buatBarisDana(nama, nilai){
     var row = document.createElement("div"); row.className = "rowline";
-    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder="Nama kebutuhan"; nm.value = nama||""; nm.setAttribute("aria-label","Nama kebutuhan tahunan");
-    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl dana-val"; vl.placeholder="Rp / tahun"; vl.setAttribute("aria-label","Jumlah per tahun");
+    var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder=t().annualName; nm.value = nama||""; nm.setAttribute("aria-label",t().annualName);
+    var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl dana-val"; vl.placeholder=t().annualAmt; vl.setAttribute("aria-label",t().annualAmt);
     if(nilai) vl.value = rp.format(nilai);
-    var per = document.createElement("div"); per.className="dana-per"; per.style.cssText="flex:none;min-width:104px;text-align:right;font-weight:800;font-size:14px"; per.textContent = "Rp0/bln";
-    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label","Hapus kebutuhan");
+    var per = document.createElement("div"); per.className="dana-per"; per.style.cssText="flex:none;min-width:104px;text-align:right;font-weight:800;font-size:14px"; per.textContent = "Rp0" + t().perMonthShort;
+    var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label",t().delAnnual);
     del.addEventListener("click", function(){ row.remove(); hitungDana(); });
     vl.addEventListener("input", hitungDana);
     vl.addEventListener("blur", function(){ formatInput(vl); hitungDana(); });
@@ -368,7 +426,7 @@ footer b{color:var(--ink)}
     Array.prototype.forEach.call(danaRows.querySelectorAll(".rowline"), function(row){
       var v = parseRp(row.querySelector(".dana-val").value);
       total += v;
-      row.querySelector(".dana-per").textContent = fmt(v/bulan) + "/bln";
+      row.querySelector(".dana-per").textContent = fmt(v/bulan) + t().perMonthShort;
     });
     el("danaTotal").textContent = fmt(total);
     el("danaPerBulan").textContent = fmt(total/bulan);
@@ -376,9 +434,9 @@ footer b{color:var(--ink)}
   }
   el("addDana").addEventListener("click", function(){ buatBarisDana("", 0); });
   el("danaBulan").addEventListener("change", hitungDana);
-  buatBarisDana("Lebaran & THR keluarga", 3000000);
-  buatBarisDana("Pajak & servis kendaraan", 1500000);
-  buatBarisDana("Sekolah anak & lainnya", 1500000);
+  buatBarisDana(t().lebaran, 3000000);
+  buatBarisDana(t().vehicle, 1500000);
+  buatBarisDana(t().school, 1500000);
 
   /* ---------- 4. Tahan 48 jam ---------- */
   var waitList = el("waitList");
@@ -391,52 +449,48 @@ footer b{color:var(--ink)}
       var box = document.createElement("div"); box.className = "wait-item" + (item.done ? " done" : "");
       var label = document.createElement("label");
       var cb = document.createElement("input"); cb.type="checkbox"; cb.checked = !!item.done;
-      cb.setAttribute("aria-label","Tandai sudah diputuskan: " + item.name);
+      cb.setAttribute("aria-label", t().markDecided + item.name);
       cb.addEventListener("change", function(){ item.done = cb.checked; renderWaits(); });
       var txt = document.createElement("div");
       var sisa = sisaJam(item), cd;
-      if(item.done){ cd = '<span class="countdown ready">Sudah diputuskan ✓</span>'; }
-      else if(sisa <= 0){ cd = '<span class="countdown ready">48 jam lewat — silakan putuskan dengan kepala dingin</span>'; }
-      else { var tm = Math.round(sisa*60); cd = '<span class="countdown">Sisa waktu tahan: ' + Math.floor(tm/60) + " jam " + (tm%60) + " menit</span>"; }
+      if(item.done){ cd = '<span class="countdown ready">' + t().decided + '</span>'; }
+      else if(sisa <= 0){ cd = '<span class="countdown ready">' + t().waitOver + '</span>'; }
+      else { var tm = Math.round(sisa*60); cd = '<span class="countdown">' + t().waitLeft(Math.floor(tm/60), tm%60) + "</span>"; }
       txt.innerHTML = '<div class="wname"></div><div class="wmeta"></div>' + cd;
       txt.querySelector(".wname").textContent = item.name;
-      txt.querySelector(".wmeta").textContent = (item.price ? fmt(item.price) + " · " : "") + "ditambahkan " + item.addedLabel;
+      txt.querySelector(".wmeta").textContent = (item.price ? fmt(item.price) + " · " : "") + t().added + (item.addedKey ? t()[item.addedKey] : item.addedLabel);
       label.appendChild(cb); label.appendChild(txt);
-      var del = document.createElement("button"); del.type="button"; del.className="iconbtn del"; del.textContent="×"; del.setAttribute("aria-label","Hapus dari daftar tunggu");
+      var del = document.createElement("button"); del.type="button"; del.className="iconbtn del"; del.textContent="×"; del.setAttribute("aria-label",t().delWait);
       del.addEventListener("click", function(){ waits = waits.filter(function(w){ return w.id !== item.id; }); renderWaits(); });
       box.appendChild(label); box.appendChild(del);
       waitList.appendChild(box);
     });
   }
   function tambahTunggu(nama, harga, addedAt, labelWaktu){
-    waits.push({ id: Date.now() + Math.random(), name: nama, price: harga, addedAt: addedAt, addedLabel: labelWaktu, done: false });
+    waits.push({ id: Date.now() + Math.random(), name: nama, price: harga, addedAt: addedAt, addedLabel: labelWaktu, addedKey: (labelWaktu === "__justNow" ? "justNow" : labelWaktu === "__exampleAdded" ? "exampleAdded" : null), done: false });
     renderWaits();
   }
   el("addWait").addEventListener("click", function(){
     var nama = el("waitName").value.trim();
     if(!nama){ el("waitName").focus(); return; }
-    tambahTunggu(nama, parseRp(el("waitPrice").value), Date.now(), "baru saja");
+    tambahTunggu(nama, parseRp(el("waitPrice").value), Date.now(), "__justNow");
     el("waitName").value = ""; el("waitPrice").value = "";
   });
-  tambahTunggu("Contoh: Sepatu baru", 450000, Date.now() - 5*3600000, "5 jam lalu (contoh)");
+  tambahTunggu(t().exampleItem, 450000, Date.now() - 5*3600000, "__exampleAdded");
   setInterval(renderWaits, 60000);
 
   /* ---------- 5. Tes butuh vs pengin ---------- */
-  var questions = [
-    "1. Kalau tidak beli sekarang, apakah aktivitas harianmu benar-benar terganggu? (barang lama rusak/habis dan tidak ada penggantinya)",
-    "2. Apakah kamu yakin akan memakai barang ini rutin — minimal tiap minggu — selama 3 bulan ke depan?",
-    "3. Apakah membeli barang ini tidak mengganggu tabungan 20% dan tidak menambah cicilan lewat batas aman?"
-  ];
+  function questions(){ return [t().q1, t().q2, t().q3]; }
   var answers = [null, null, null];
   var quiz = el("quiz");
-  questions.forEach(function(q, i){
+  questions().forEach(function(q, i){
     var box = document.createElement("div"); box.className = "q";
     var p = document.createElement("p"); p.textContent = q; box.appendChild(p);
     var seg = document.createElement("div"); seg.className = "seg";
-    ["Ya","Tidak"].forEach(function(labelTxt){
+    [t().yes,t().no].forEach(function(labelTxt){
       var b = document.createElement("button"); b.type="button"; b.textContent = labelTxt;
       b.addEventListener("click", function(){
-        answers[i] = (labelTxt === "Ya");
+        answers[i] = (labelTxt === t().yes);
         Array.prototype.forEach.call(seg.children, function(c){ c.className=""; });
         b.className = answers[i] ? "sel-y" : "sel-n";
         nilaiTes();
@@ -449,11 +503,11 @@ footer b{color:var(--ink)}
     var v = el("verdict");
     if(answers.indexOf(null) !== -1){ v.className = "verdict"; v.innerHTML=""; return; }
     var ya = answers.filter(Boolean).length;
-    var barang = el("tesBarang").value.trim() || "barang ini";
+    var barang = el("tesBarang").value.trim() || t().thisItem;
     v.className = "verdict show " + (ya===3 ? "good" : ya===2 ? "mid" : "bad");
-    if(ya===3){ v.innerHTML = "<h3>Hasil: Cenderung BUTUH ✓</h3><p>Tiga-tiganya “Ya”. Boleh beli " + escapeHtml(barang) + " — tetap cari harga terbaik dan jangan pakai cicilan kalau bisa tunai.</p>"; }
-    else if(ya===2){ v.innerHTML = "<h3>Hasil: Ragu-ragu — tahan dulu 48 jam</h3><p>Ada satu jawaban “Tidak”. Masukkan " + escapeHtml(barang) + " ke daftar tunggu 48 jam di alat nomor 4, lalu putuskan lagi dengan kepala dingin.</p>"; }
-    else { v.innerHTML = "<h3>Hasil: Ini PENGIN, bukan butuh</h3><p>Mayoritas jawabanmu “Tidak”. Lewatkan dulu — uangnya lebih aman masuk tabungan. Kalau seminggu lagi masih kepikiran dan uang senang-senang masih ada, baru pikir ulang.</p>"; }
+    if(ya===3){ v.innerHTML = "<h3>" + t().vNeedH + "</h3><p>" + t().vNeedP(escapeHtml(barang)) + "</p>"; }
+    else if(ya===2){ v.innerHTML = "<h3>" + t().vMidH + "</h3><p>" + t().vMidP(escapeHtml(barang)) + "</p>"; }
+    else { v.innerHTML = "<h3>" + t().vWantH + "</h3><p>" + t().vWantP + "</p>"; }
   }
   function escapeHtml(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   el("tesBarang").addEventListener("input", nilaiTes);
@@ -464,7 +518,31 @@ footer b{color:var(--ink)}
     nilaiTes();
   });
 
-  hitungBagi(); hitungCicilan(); hitungDana();
+  function applyLang(newLang){
+    lang = newLang;
+    try { localStorage.setItem("kmb-lang", lang); } catch(e) {}
+    document.documentElement.lang = lang;
+    document.title = lang === "en" ? "Keluar dari Mode Bertahan — Low-Salary Finance Calculator" : "Keluar dari Mode Bertahan — Kalkulator Gaji";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(node){
+      var txt = node.getAttribute(lang === "en" ? "data-en" : "data-id");
+      if(txt !== null) node.innerHTML = txt;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ph-en]"), function(node){
+      node.placeholder = node.getAttribute(lang === "en" ? "data-ph-en" : "data-ph-id");
+    });
+    el("langEn").className = lang === "en" ? "active" : "";
+    el("langId").className = lang === "id" ? "active" : "";
+    // refresh dynamic labels
+    Array.prototype.forEach.call(quiz.querySelectorAll(".q p"), function(pNode, i){ pNode.textContent = questions()[i]; });
+    Array.prototype.forEach.call(quiz.querySelectorAll(".seg"), function(seg){
+      if(seg.children[0]) seg.children[0].textContent = t().yes;
+      if(seg.children[1]) seg.children[1].textContent = t().no;
+    });
+    hitungBagi(); hitungCicilan(); hitungDana(); renderWaits(); nilaiTes();
+  }
+  el("langEn").addEventListener("click", function(){ applyLang("en"); });
+  el("langId").addEventListener("click", function(){ applyLang("id"); });
+  applyLang(lang);
 })();
 </script>
 </body>
