@@ -43,7 +43,7 @@ input[type="checkbox"]{width:22px;height:22px;accent-color:var(--brand);flex:non
 .hero h1 em{font-style:normal;color:var(--brand)}
 .hero p{margin:0;color:var(--muted);font-size:16px;max-width:56ch}
 .hero .points{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.hero .points span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.hero .points>span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
 
 /* Sticky nav */
 nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px;margin:0 -16px;padding-left:16px;padding-right:16px}
@@ -166,13 +166,13 @@ footer b{color:var(--ink)}
   <section class="card" id="bagi">
     <h2><span class="num">1</span> <span data-i18n data-en="Salary Split 70 / 20 / 10" data-id="Bagi Gaji 70 / 20 / 10">Salary Split 70 / 20 / 10</span></h2>
     <p class="sub"><span data-i18n data-en="The rule for a small salary: 70% for living costs, 20% for savings &amp;amp; emergency fund, 10% for fun. Not 50/30/20 — that one is for big salaries." data-id="Aturan untuk gaji kecil: 70% untuk hidup, 20% untuk tabungan &amp;amp; dana darurat, 10% untuk senang-senang. Bukan 50/30/20 — itu untuk gaji besar.">The rule for a small salary: 70% for living costs, 20% for savings &amp; emergency fund, 10% for fun. Not 50/30/20 — that one is for big salaries.</span></p>
-    <label class="flabel" for="gajiInput"><span data-i18n data-en="Your monthly salary (IDR / Rp)" data-id="<span data-i18n data-en="Monthly salary" data-id="Gaji bulanan">Monthly salary</span> kamu (Rp)">Your monthly salary (IDR / Rp)</span></label>
-    <input type="text" inputmode="numeric" id="gajiInput" placeholder="Example: 3,000,000" data-ph-en="Example: 3,000,000" data-ph-id="Contoh: 3.000.000" autocomplete="off">
+    <label class="flabel" for="gajiInput"><span data-i18n data-en="Your monthly salary (USD)" data-id="<span data-i18n data-en="Monthly salary" data-id="Gaji bulanan">Monthly salary</span> kamu (Rp)">Your monthly salary (USD)</span></label>
+    <input type="text" inputmode="numeric" id="gajiInput" placeholder="Example: 200" data-ph-en="Example: 200" data-ph-id="Contoh: 3.000.000" autocomplete="off">
     <div class="chips" aria-label="Quick salary choices">
-      <button class="chip" type="button" data-gaji="2000000"><span data-i18n data-en="Rp2 million" data-id="Rp2 juta">Rp2 million</span></button>
-      <button class="chip" type="button" data-gaji="3000000"><span data-i18n data-en="Rp3 million" data-id="Rp3 juta">Rp3 million</span></button>
-      <button class="chip" type="button" data-gaji="4000000"><span data-i18n data-en="Rp4 million" data-id="Rp4 juta">Rp4 million</span></button>
-      <button class="chip" type="button" data-gaji="5000000"><span data-i18n data-en="Rp5 million" data-id="Rp5 juta">Rp5 million</span></button>
+      <button class="chip" type="button" data-gaji="2000000"><span data-i18n data-en="$100" data-id="Rp2 juta">$100</span></button>
+      <button class="chip" type="button" data-gaji="3000000"><span data-i18n data-en="$200" data-id="Rp3 juta">$200</span></button>
+      <button class="chip" type="button" data-gaji="4000000"><span data-i18n data-en="$300" data-id="Rp4 juta">$300</span></button>
+      <button class="chip" type="button" data-gaji="5000000"><span data-i18n data-en="$400" data-id="Rp5 juta">$400</span></button>
     </div>
 
     <div id="splitResult">
@@ -228,7 +228,7 @@ footer b{color:var(--ink)}
     </select>
     <div class="totalbox"><div><div class="k"><span data-i18n data-en="Total annual expenses" data-id="Total kebutuhan setahun">Total annual expenses</span></div><div class="k" id="danaPerItemNote"><span data-i18n data-en="Per-item monthly amount is on each row" data-id="Rincian per pos tertera di tiap baris">Per-item monthly amount is on each row</span></div></div><div class="v" id="danaTotal">Rp0</div></div>
     <div class="totalbox" style="margin-top:10px"><div class="k"><span data-i18n data-en="You need to set aside" data-id="Yang harus disisihkan">You need to set aside</span></div><div class="v"><span id="danaPerBulan">Rp0</span> <span data-i18n data-en="/ month" data-id="/ bulan">/ month</span></div></div>
-    <p class="hint"><span data-i18n data-en="Classic example: Rp6,000,000 a year = just set aside <b>Rp500,000 per month</b>. Take it from the 20% savings slice in tool number 1." data-id="Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.">Classic example: Rp6,000,000 a year = just set aside <b>Rp500,000 per month</b>. Take it from the 20% savings slice in tool number 1.</span></p>
+    <p class="hint"><span data-i18n data-en="Classic example: $360 a year = just set aside <b>$30 per month</b>. Take it from the 20% savings slice in tool number 1." data-id="Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.">Classic example: $360 a year = just set aside <b>$30 per month</b>. Take it from the 20% savings slice in tool number 1.</span></p>
   </section>
 
   <!-- 4. TAHAN 48 JAM -->
@@ -237,8 +237,8 @@ footer b{color:var(--ink)}
     <p class="sub"><span data-i18n data-en="See something you want? Don't buy it yet. Put it on the waiting list for 48 hours. If you still need it after 48 hours and the money is there — then decide." data-id="Lihat barang yang kamu pengin? Jangan langsung beli. Masukkan ke daftar tunggu, tunggu 48 jam. Kalau setelah 48 jam masih butuh dan uangnya ada — baru putuskan.">See something you want? Don't buy it yet. Put it on the waiting list for 48 hours. If you still need it after 48 hours and the money is there — then decide.</span></p>
     <label class="flabel" for="waitName"><span data-i18n data-en="Item name" data-id="Nama barang">Item name</span></label>
     <input type="text" id="waitName" placeholder="Example: Running shoes" data-ph-en="Example: Running shoes" data-ph-id="Contoh: Sepatu lari" autocomplete="off">
-    <label class="flabel" for="waitPrice"><span data-i18n data-en="Price (IDR / Rp)" data-id="Harga (Rp)">Price (IDR / Rp)</span></label>
-    <input type="text" inputmode="numeric" id="waitPrice" placeholder="Example: 450,000" data-ph-en="Example: 450,000" data-ph-id="Contoh: 450.000" autocomplete="off">
+    <label class="flabel" for="waitPrice"><span data-i18n data-en="Price (USD)" data-id="Harga (Rp)">Price (USD)</span></label>
+    <input type="text" inputmode="numeric" id="waitPrice" placeholder="Example: 30" data-ph-en="Example: 30" data-ph-id="Contoh: 450.000" autocomplete="off">
     <button class="addbtn" type="button" id="addWait"><span data-i18n data-en="+ Add to waiting list" data-id="+ Masukkan ke daftar tunggu">+ Add to waiting list</span></button>
     <div class="rows" id="waitList" style="margin-top:16px"></div>
     <p class="hint" id="waitEmpty"><span data-i18n data-en="The waiting list is empty. Most urges disappear within 48 hours — that is money saved." data-id="Daftar tunggu masih kosong. Kebanyakan keinginan hilang sendiri dalam 48 jam — itu uang yang selamat.">The waiting list is empty. Most urges disappear within 48 hours — that is money saved.</span></p>
@@ -278,11 +278,13 @@ footer b{color:var(--ink)}
 (function(){
   "use strict";
   var rp = new Intl.NumberFormat("id-ID");
-  function fmt(n){ n = Math.round(n||0); return "Rp" + rp.format(n); }
+  var usd = new Intl.NumberFormat("en-US");
+  function fmt(n){ n = Math.round(n||0); return (typeof lang !== "undefined" && lang === "en") ? "$" + usd.format(n) : "Rp" + rp.format(n); }
+  function fmtInput(n){ return (typeof lang !== "undefined" && lang === "en") ? usd.format(n) : rp.format(n); }
   function parseRp(str){ var d = String(str||"").replace(/[^0-9]/g,""); return d ? parseInt(d,10) : 0; }
   function formatInput(el){
     var v = parseRp(el.value);
-    el.value = v ? rp.format(v) : "";
+    el.value = v ? fmtInput(v) : "";
     return v;
   }
   function el(id){ return document.getElementById(id); }
@@ -291,10 +293,10 @@ footer b{color:var(--ink)}
   try { var savedLang = localStorage.getItem("kmb-lang"); if(savedLang === "id" || savedLang === "en") lang = savedLang; } catch(e) {}
   var STR = {
     en: {
-      perDay: " / day", installName: "Installment name", installAmt: "IDR / month", delInstall: "Delete installment",
+      perDay: " / day", installName: "Installment name", installAmt: "USD / month", delInstall: "Delete installment",
       barUse: function(pct, limit){ return "You are using " + pct + "% of your safe limit of " + limit + "."; },
       barEmpty: "Enter your salary in tool number 1 to see your safe limit.",
-      annualName: "Expense name", annualAmt: "IDR / year", delAnnual: "Delete expense", perMonthShort: "/mo",
+      annualName: "Expense name", annualAmt: "USD / year", delAnnual: "Delete expense", perMonthShort: "/mo",
       decided: "Decided ✓", waitOver: "48 hours passed — decide with a cool head",
       waitLeft: function(h,m){ return "Time left to wait: " + h + "h " + m + "m"; },
       added: "added ", justNow: "just now", exampleItem: "Example: New shoes", exampleAdded: "5 hours ago (example)",
@@ -359,7 +361,7 @@ footer b{color:var(--ink)}
   gajiInput.addEventListener("blur", function(){ formatInput(gajiInput); hitungBagi(); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-gaji]"), function(btn){
     btn.addEventListener("click", function(){
-      gajiInput.value = rp.format(parseInt(btn.getAttribute("data-gaji"),10));
+      gajiInput.value = fmtInput(parseInt(btn.getAttribute("data-gaji"),10));
       hitungBagi();
     });
   });
@@ -370,7 +372,7 @@ footer b{color:var(--ink)}
     var row = document.createElement("div"); row.className = "rowline";
     var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder=t().installName; nm.value = nama||""; nm.setAttribute("aria-label",t().installName);
     var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl cicil-val"; vl.placeholder=t().installAmt; vl.setAttribute("aria-label",t().installAmt);
-    if(nilai) vl.value = rp.format(nilai);
+    if(nilai) vl.value = fmtInput(nilai);
     var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label",t().delInstall);
     del.addEventListener("click", function(){ row.remove(); hitungCicilan(); });
     vl.addEventListener("input", hitungCicilan);
@@ -412,8 +414,8 @@ footer b{color:var(--ink)}
     var row = document.createElement("div"); row.className = "rowline";
     var nm = document.createElement("input"); nm.type="text"; nm.className="nm"; nm.placeholder=t().annualName; nm.value = nama||""; nm.setAttribute("aria-label",t().annualName);
     var vl = document.createElement("input"); vl.type="text"; vl.inputMode="numeric"; vl.className="vl dana-val"; vl.placeholder=t().annualAmt; vl.setAttribute("aria-label",t().annualAmt);
-    if(nilai) vl.value = rp.format(nilai);
-    var per = document.createElement("div"); per.className="dana-per"; per.style.cssText="flex:none;min-width:104px;text-align:right;font-weight:800;font-size:14px"; per.textContent = "Rp0" + t().perMonthShort;
+    if(nilai) vl.value = fmtInput(nilai);
+    var per = document.createElement("div"); per.className="dana-per"; per.style.cssText="flex:none;min-width:104px;text-align:right;font-weight:800;font-size:14px"; per.textContent = fmt(0) + t().perMonthShort;
     var del = document.createElement("button"); del.type="button"; del.className="iconbtn"; del.textContent="×"; del.setAttribute("aria-label",t().delAnnual);
     del.addEventListener("click", function(){ row.remove(); hitungDana(); });
     vl.addEventListener("input", hitungDana);
@@ -434,9 +436,9 @@ footer b{color:var(--ink)}
   }
   el("addDana").addEventListener("click", function(){ buatBarisDana("", 0); });
   el("danaBulan").addEventListener("change", hitungDana);
-  buatBarisDana(t().lebaran, 3000000);
-  buatBarisDana(t().vehicle, 1500000);
-  buatBarisDana(t().school, 1500000);
+  buatBarisDana(t().lebaran, lang === "en" ? 200 : 3000000);
+  buatBarisDana(t().vehicle, lang === "en" ? 100 : 1500000);
+  buatBarisDana(t().school, lang === "en" ? 100 : 1500000);
 
   /* ---------- 4. Tahan 48 jam ---------- */
   var waitList = el("waitList");
@@ -476,7 +478,7 @@ footer b{color:var(--ink)}
     tambahTunggu(nama, parseRp(el("waitPrice").value), Date.now(), "__justNow");
     el("waitName").value = ""; el("waitPrice").value = "";
   });
-  tambahTunggu(t().exampleItem, 450000, Date.now() - 5*3600000, "__exampleAdded");
+  tambahTunggu(t().exampleItem, lang === "en" ? 30 : 450000, Date.now() - 5*3600000, "__exampleAdded");
   setInterval(renderWaits, 60000);
 
   /* ---------- 5. Tes butuh vs pengin ---------- */
@@ -538,10 +540,20 @@ footer b{color:var(--ink)}
       if(seg.children[0]) seg.children[0].textContent = t().yes;
       if(seg.children[1]) seg.children[1].textContent = t().no;
     });
+    // currency follows language: USD in English, IDR in Bahasa Indonesia (rate Rp15.000 = $1)
+    var chipVals = lang === "en" ? [100,200,300,400] : [2000000,3000000,4000000,5000000];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-gaji]"), function(btn, i){ btn.setAttribute("data-gaji", chipVals[i]); });
     hitungBagi(); hitungCicilan(); hitungDana(); renderWaits(); nilaiTes();
   }
-  el("langEn").addEventListener("click", function(){ applyLang("en"); });
-  el("langId").addEventListener("click", function(){ applyLang("id"); });
+  function convertAmounts(toLang){
+    var factor = toLang === "en" ? 1/15000 : 15000;
+    function conv(el){ var v = parseRp(el.value); if(v) el.value = (toLang === "en" ? usd : rp).format(Math.max(1, Math.round(v*factor))); }
+    conv(gajiInput); conv(el("waitPrice"));
+    Array.prototype.forEach.call(document.querySelectorAll(".cicil-val,.dana-val"), conv);
+    waits.forEach(function(w){ if(w.price) w.price = Math.max(1, Math.round(w.price*factor)); });
+  }
+  el("langEn").addEventListener("click", function(){ if(lang !== "en"){ convertAmounts("en"); applyLang("en"); } });
+  el("langId").addEventListener("click", function(){ if(lang !== "id"){ convertAmounts("id"); applyLang("id"); } });
   applyLang(lang);
 })();
 </script>
