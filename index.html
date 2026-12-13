@@ -259,7 +259,7 @@ footer b{color:var(--ink)}
   <!-- RINGKASAN -->
   <div class="summary">
     <h2><span data-i18n data-en="This month at a glance" data-id="Ringkasan bulan ini">This month at a glance</span></h2>
-    <div class="line"><span>Gaji bulanan</span><b id="sumGaji">Rp0</b></div>
+    <div class="line"><span data-i18n data-en="Monthly salary" data-id="Gaji bulanan">Monthly salary</span><b id="sumGaji">Rp0</b></div>
     <div class="line"><span><span data-i18n data-en="Savings &amp;amp; emergency fund (20%)" data-id="Tabungan &amp;amp; dana darurat (20%)">Savings &amp; emergency fund (20%)</span></span><b id="sumTab">Rp0</b></div>
     <div class="line"><span><span data-i18n data-en="Annual fund set-aside / month" data-id="Sisihan dana tahunan / bulan">Annual fund set-aside / month</span></span><b id="sumDana">Rp0</b></div>
     <div class="line"><span><span data-i18n data-en="Total installments / month" data-id="Total cicilan / bulan">Total installments / month</span></span><b id="sumCicil">Rp0</b></div>
@@ -390,7 +390,7 @@ footer b{color:var(--ink)}
     el("cicilLimit").textContent = fmt(limit);
     el("cicilTotal").textContent = fmt(total);
     el("cicilPct").textContent = g>0 ? Math.round(total/g*100) + "%" : "0%";
-    el("cicilSisa").textContent = fmt(Math.max(0, limit-total));
+    el("cicilSisa").textContent = total>limit ? (lang==="en" ? "Over by " : "Lebih ") + fmt(total-limit) : fmt(limit-total);
     var pakai = limit>0 ? total/limit : 0;
     var bar = el("cicilBar");
     bar.style.width = Math.min(100, pakai*100) + "%";
