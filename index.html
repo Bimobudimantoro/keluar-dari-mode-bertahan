@@ -228,6 +228,7 @@ footer b{color:var(--ink)}
     </select>
     <div class="totalbox"><div><div class="k"><span data-i18n data-en="Total annual expenses" data-id="Total kebutuhan setahun">Total annual expenses</span></div><div class="k" id="danaPerItemNote"><span data-i18n data-en="Per-item monthly amount is on each row" data-id="Rincian per pos tertera di tiap baris">Per-item monthly amount is on each row</span></div></div><div class="v" id="danaTotal">Rp0</div></div>
     <div class="totalbox" style="margin-top:10px"><div class="k"><span data-i18n data-en="You need to set aside" data-id="Yang harus disisihkan">You need to set aside</span></div><div class="v"><span id="danaPerBulan">Rp0</span> <span data-i18n data-en="/ month" data-id="/ bulan">/ month</span></div></div>
+    <p class="hint" id="danaWarn" style="display:none;color:#b45309;font-weight:700"></p>
     <p class="hint"><span data-i18n data-en="Classic example: $360 a year = just set aside <b>$30 per month</b>. Take it from the 20% savings slice in tool number 1." data-id="Contoh klasik: total Rp6.000.000 setahun = cukup sisihkan <b>Rp500.000 per bulan</b>. Masukkan ke porsi tabungan 20% di alat nomor 1.">Classic example: $360 a year = just set aside <b>$30 per month</b>. Take it from the 20% savings slice in tool number 1.</span></p>
   </section>
 
@@ -356,6 +357,7 @@ footer b{color:var(--ink)}
     el("sumGaji").textContent = fmt(g);
     el("sumTab").textContent = fmt(g*0.20);
     hitungCicilan();
+    if(typeof danaRows !== "undefined" && danaRows) hitungDana();
   }
   gajiInput.addEventListener("input", hitungBagi);
   gajiInput.addEventListener("blur", function(){ formatInput(gajiInput); hitungBagi(); });
@@ -433,6 +435,13 @@ footer b{color:var(--ink)}
     el("danaTotal").textContent = fmt(total);
     el("danaPerBulan").textContent = fmt(total/bulan);
     el("sumDana").textContent = fmt(total/bulan);
+    var setAside = total/bulan, savings = state.gaji*0.20, buffer = savings-setAside, warn = el("danaWarn");
+    if(state.gaji>0 && setAside>0 && buffer < savings*0.25){
+      warn.style.display = "block";
+      warn.textContent = buffer < 0
+        ? (lang==="en" ? "Warning: this set-aside is " + fmt(-buffer) + " more than your whole 20% savings slice (" + fmt(savings) + "). Trim the annual list or save over more months." : "Peringatan: sisihan ini " + fmt(-buffer) + " lebih besar dari seluruh porsi tabungan 20% kamu (" + fmt(savings) + "). Pangkas daftar tahunan atau kumpulkan lebih lama.")
+        : (lang==="en" ? "Heads up: this leaves only " + fmt(buffer) + " buffer from your " + fmt(savings) + " savings slice. Consider trimming so an emergency does not wipe you out." : "Perhatian: ini menyisakan buffer cuma " + fmt(buffer) + " dari porsi tabungan " + fmt(savings) + " kamu. Pertimbangkan memangkas supaya keadaan darurat tidak menghabiskanmu.");
+    } else { warn.style.display = "none"; }
   }
   el("addDana").addEventListener("click", function(){ buatBarisDana("", 0); });
   el("danaBulan").addEventListener("change", hitungDana);
