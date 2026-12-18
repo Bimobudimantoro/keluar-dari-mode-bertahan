@@ -205,7 +205,7 @@ footer b{color:var(--ink)}
     </div>
     <div class="meter" aria-hidden="true"><div id="cicilBar"></div></div>
     <p class="hint" id="cicilBarLabel"><span data-i18n data-en="The bar shows how much of your safe limit you use." data-id="Bar menunjukkan pemakaian batas amanmu.">The bar shows how much of your safe limit you use.</span></p>
-    <div class="alert danger" id="cicilWarn"><span data-i18n data-en="⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit." data-id="⚠ <b>Bahaya:</b> total cicilanmu sudah lewat sepertiga gaji. Tahan dulu cicilan baru — lunasi yang bunganya paling besar atau yang paling kecil dulu sampai di bawah batas.">⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit.</span></div>
+    <div class="alert danger" id="cicilWarn"><span data-i18n data-en="⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit." data-id="⚠ <b>Bahaya:</b> total cicilanmu sudah lewat sepertiga gaji. Tahan dulu cicilan baru — lunasi yang bunganya paling besar atau yang paling kecil dulu sampai di bawah batas.">⚠ <b>Danger:</b> your installments already exceed one-third of your salary. Pause new installments — pay off the highest-interest or smallest one first until you are back under the limit.</span> <span id="cicilSave"></span></div>
     <div class="alert ok" id="cicilOk"><span data-i18n data-en="✓ Still safe. Your installments are under one-third of your salary — keep it that way, and don't fall for a new paylater just because it says “0% installments”." data-id="✓ Masih aman. Total cicilanmu di bawah sepertiga gaji — pertahankan, dan jangan tergoda paylater baru hanya karena “cicilan 0%”.">✓ Still safe. Your installments are under one-third of your salary — keep it that way, and don't fall for a new paylater just because it says “0% installments”.</span></div>
 
     <label class="flabel"><span data-i18n data-en="Your monthly installments" data-id="Daftar cicilan per bulan">Your monthly installments</span></label>
@@ -402,6 +402,9 @@ footer b{color:var(--ink)}
       : t().barEmpty;
     var over = g>0 && total>limit, ok = g>0 && total>0 && total<=limit;
     el("cicilWarn").className = "alert danger" + (over ? " show" : "");
+    el("cicilSave").textContent = over ? (lang==="en"
+      ? "Concrete plan: cutting installments back to " + fmt(limit) + " saves " + fmt(total-limit) + " every month, " + fmt((total-limit)*12) + " in 12 months."
+      : "Rencana konkret: memangkas cicilan kembali ke " + fmt(limit) + " menghemat " + fmt(total-limit) + " tiap bulan, " + fmt((total-limit)*12) + " dalam 12 bulan.") : "";
     el("cicilOk").className = "alert ok" + (ok ? " show" : "");
     el("sumCicil").textContent = fmt(total);
     el("sumLimit").textContent = fmt(limit);
